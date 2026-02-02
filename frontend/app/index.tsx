@@ -574,14 +574,11 @@ const styles = StyleSheet.create({
   bookmarksButton: {
     backgroundColor: '#6B9BD1',
   },
-  buttonIcon: {
-    fontSize: 28,
-    marginBottom: 8,
-  },
   buttonText: {
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
     textAlign: 'center',
+    marginTop: 8,
   },
 });
