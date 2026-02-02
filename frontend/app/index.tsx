@@ -88,7 +88,13 @@ const GridEmotionCard = ({ emotion, onPress }: { emotion: Emotion; onPress: () =
 };
 
 // Animated Button Component
-const AnimatedButton = ({ onPress, icon, text, style }: { onPress: () => void; icon: string; text: string; style: any }) => {
+const AnimatedButton = ({ onPress, iconName, iconLibrary = 'Ionicons', text, style }: { 
+  onPress: () => void; 
+  iconName: string;
+  iconLibrary?: 'Ionicons' | 'MaterialCommunityIcons';
+  text: string; 
+  style: any 
+}) => {
   const [scaleAnim] = useState(new Animated.Value(1));
 
   const handlePressIn = () => {
@@ -107,6 +113,8 @@ const AnimatedButton = ({ onPress, icon, text, style }: { onPress: () => void; i
     }).start();
   };
 
+  const IconComponent = iconLibrary === 'Ionicons' ? Ionicons : MaterialCommunityIcons;
+
   return (
     <Animated.View style={{ flex: 1, transform: [{ scale: scaleAnim }] }}>
       <Pressable
@@ -115,7 +123,7 @@ const AnimatedButton = ({ onPress, icon, text, style }: { onPress: () => void; i
         onPressOut={handlePressOut}
         style={[styles.actionButton, style]}
       >
-        <Text style={styles.buttonIcon}>{icon}</Text>
+        <IconComponent name={iconName as any} size={32} color="#FFFFFF" />
         <Text style={styles.buttonText}>{text}</Text>
       </Pressable>
     </Animated.View>
