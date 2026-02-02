@@ -222,10 +222,24 @@ const FloatingBlurOrb = ({
   );
 };
 
-// Animated Card Component
-const AnimatedEmotionCard = ({ emotion, index, onPress }: { emotion: Emotion; index: number; onPress: () => void }) => {
+// Icon mapping for emotions
+const emotionIcons: Record<string, string> = {
+  fear: '⚡',
+  anger: '🔥',
+  grief: '💧',
+  confusion: '🌀',
+  detachment: '🍃',
+  joy: '🌸',
+  doubt: '❓',
+  pride: '👑',
+  desire: '🌺',
+  envy: '👁️',
+  despair: '🌙',
+};
+
+// Simplified Grid Card Component
+const GridEmotionCard = ({ emotion, onPress }: { emotion: Emotion; onPress: () => void }) => {
   const [scaleAnim] = useState(new Animated.Value(1));
-  const [fadeAnim] = useState(new Animated.Value(1)); // Start at 1 for immediate visibility
 
   const handlePressIn = () => {
     Animated.spring(scaleAnim, {
@@ -244,38 +258,20 @@ const AnimatedEmotionCard = ({ emotion, index, onPress }: { emotion: Emotion; in
   };
 
   return (
-    <Animated.View style={[styles.emotionCardWrapper, { transform: [{ scale: scaleAnim }] }]}>
+    <Animated.View style={[styles.gridCard, { transform: [{ scale: scaleAnim }] }]}>
       <Pressable
         onPress={onPress}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
+        style={styles.gridCardPressable}
       >
-        <ImageBackground
-          source={{ uri: emotionImages[emotion._id as keyof typeof emotionImages] }}
-          style={styles.emotionCardBackground}
-          imageStyle={styles.emotionCardImage}
-        >
-          <LinearGradient
-            colors={['rgba(255, 255, 255, 0.88)', 'rgba(255, 255, 255, 0.96)']}
-            style={styles.emotionCardGradient}
-          >
-            <View style={styles.emotionContent}>
-              <View style={styles.emotionHeader}>
-                <View style={styles.emotionIconContainer}>
-                  <Text style={styles.emotionIndex}>{index + 1}</Text>
-                </View>
-                <View style={styles.emotionTextContainer}>
-                  <Text style={styles.emotionName}>{emotion.name_english}</Text>
-                  <Text style={styles.emotionSanskrit}>{emotion.name_sanskrit}</Text>
-                </View>
-              </View>
-              <Text style={styles.emotionDescription}>{emotion.description}</Text>
-              <View style={styles.emotionArrow}>
-                <Text style={styles.arrowText}>→</Text>
-              </View>
-            </View>
-          </LinearGradient>
-        </ImageBackground>
+        <View style={styles.gridCardContent}>
+          <View style={styles.iconCircle}>
+            <Text style={styles.cardIcon}>{emotionIcons[emotion._id] || '✨'}</Text>
+          </View>
+          <Text style={styles.cardLabel}>{emotion.name_english}</Text>
+          <Text style={styles.cardSanskrit}>{emotion.name_sanskrit}</Text>
+        </View>
       </Pressable>
     </Animated.View>
   );
