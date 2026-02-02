@@ -1,31 +1,58 @@
+diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+index 8c52ade..157bd90 100644
+--- a/frontend/app/index.tsx
++++ b/frontend/app/index.tsx
+@@ -308,13 +308,15 @@ export default function HomeScreen() {
+               <View style={styles.buttonRow}>
+                 <AnimatedButton
+                   onPress={() => router.push('/chapters')}
+-                  icon="📖"
++                  iconName="book"
++                  iconLibrary="Ionicons"
+                   text="Chapter wise"
+                   style={styles.chaptersButton}
+                 />
+                 <AnimatedButton
+                   onPress={() => router.push('/bookmarks')}
+-                  icon="⭐"
++                  iconName="star"
++                  iconLibrary="Ionicons"
+                   text="Saved Guidance"
+                   style={styles.bookmarksButton}
+                 />
 diff --git a/model.patch b/model.patch
-index c98cbda..e69de29 100644
+index c9e8a25..e69de29 100644
 --- a/model.patch
 +++ b/model.patch
-@@ -1,26 +0,0 @@
--diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
--index dbbc52b..3595c57 100644
----- a/frontend/app/index.tsx
--+++ b/frontend/app/index.tsx
--@@ -114,20 +114,7 @@ const AnimatedButton = ({ onPress, icon, text, style }: { onPress: () => void; i
--   );
-- };
-- 
---// Emotion-specific imagery
---const emotionImages = {
---  fear: 'https://images.unsplash.com/photo-1596723328596-b929cef665a9?w=800',
---  anger: 'https://images.unsplash.com/photo-1712917699335-51dd4318eac5?w=800',
---  grief: 'https://images.unsplash.com/photo-1591757311543-5fa5af831901?w=800',
---  confusion: 'https://images.unsplash.com/photo-1718179401998-ffc309805882?w=800',
---  detachment: 'https://images.unsplash.com/photo-1706005528007-8f660674a83f?w=800',
---  joy: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800',
---  doubt: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800',
---  pride: 'https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800',
---  desire: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800',
---  envy: 'https://images.unsplash.com/photo-1516414447565-b14be0adf13e?w=800',
---  despair: 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=800',
---};
--+ 
-- 
-- export default function HomeScreen() {
--   const [emotions, setEmotions] = useState<Emotion[]>([]);
+@@ -1,31 +0,0 @@
+-diff --git a/model.patch b/model.patch
+-index c98cbda..e69de29 100644
+---- a/model.patch
+-+++ b/model.patch
+-@@ -1,26 +0,0 @@
+--diff --git a/frontend/app/index.tsx b/frontend/app/index.tsx
+--index dbbc52b..3595c57 100644
+----- a/frontend/app/index.tsx
+--+++ b/frontend/app/index.tsx
+--@@ -114,20 +114,7 @@ const AnimatedButton = ({ onPress, icon, text, style }: { onPress: () => void; i
+--   );
+-- };
+-- 
+---// Emotion-specific imagery
+---const emotionImages = {
+---  fear: 'https://images.unsplash.com/photo-1596723328596-b929cef665a9?w=800',
+---  anger: 'https://images.unsplash.com/photo-1712917699335-51dd4318eac5?w=800',
+---  grief: 'https://images.unsplash.com/photo-1591757311543-5fa5af831901?w=800',
+---  confusion: 'https://images.unsplash.com/photo-1718179401998-ffc309805882?w=800',
+---  detachment: 'https://images.unsplash.com/photo-1706005528007-8f660674a83f?w=800',
+---  joy: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800',
+---  doubt: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800',
+---  pride: 'https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800',
+---  desire: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800',
+---  envy: 'https://images.unsplash.com/photo-1516414447565-b14be0adf13e?w=800',
+---  despair: 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=800',
+---};
+--+ 
+-- 
+-- export default function HomeScreen() {
+--   const [emotions, setEmotions] = useState<Emotion[]>([]);
