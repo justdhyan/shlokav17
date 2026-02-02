@@ -25,24 +25,29 @@ interface Emotion {
   icon: string;
 }
 
-// Icon mapping for emotions
-const emotionIcons: Record<string, string> = {
-  fear: '⚡',
-  anger: '🔥',
-  grief: '💧',
-  confusion: '🌀',
-  detachment: '🍃',
-  joy: '🌸',
-  doubt: '❓',
-  pride: '👑',
-  desire: '🌺',
-  envy: '👁️',
-  despair: '🌙',
+// Icon mapping for emotions - using Expo vector icons
+const getEmotionIcon = (emotionId: string) => {
+  const iconMap: Record<string, { library: 'Ionicons' | 'MaterialCommunityIcons'; name: string; color: string }> = {
+    fear: { library: 'Ionicons', name: 'thunderstorm', color: '#FFB800' },
+    anger: { library: 'Ionicons', name: 'flame', color: '#FF6347' },
+    grief: { library: 'Ionicons', name: 'water', color: '#4A90E2' },
+    confusion: { library: 'MaterialCommunityIcons', name: 'head-question', color: '#9B59B6' },
+    detachment: { library: 'Ionicons', name: 'leaf', color: '#7CB342' },
+    joy: { library: 'Ionicons', name: 'flower', color: '#FF69B4' },
+    doubt: { library: 'MaterialCommunityIcons', name: 'help-circle', color: '#95A5A6' },
+    pride: { library: 'Ionicons', name: 'trophy', color: '#FFD700' },
+    desire: { library: 'Ionicons', name: 'heart', color: '#E91E63' },
+    envy: { library: 'Ionicons', name: 'eye', color: '#607D8B' },
+    despair: { library: 'Ionicons', name: 'moon', color: '#5D4E6D' },
+  };
+  
+  return iconMap[emotionId] || { library: 'Ionicons', name: 'help-circle', color: '#95A5A6' };
 };
 
 // Simplified Grid Card Component
 const GridEmotionCard = ({ emotion, onPress }: { emotion: Emotion; onPress: () => void }) => {
   const [scaleAnim] = useState(new Animated.Value(1));
+  const iconConfig = getEmotionIcon(emotion._id);
 
   const handlePressIn = () => {
     Animated.spring(scaleAnim, {
@@ -60,6 +65,8 @@ const GridEmotionCard = ({ emotion, onPress }: { emotion: Emotion; onPress: () =
     }).start();
   };
 
+  const IconComponent = iconConfig.library === 'Ionicons' ? Ionicons : MaterialCommunityIcons;
+
   return (
     <Animated.View style={[styles.gridCard, { transform: [{ scale: scaleAnim }] }]}>
       <Pressable
@@ -70,7 +77,7 @@ const GridEmotionCard = ({ emotion, onPress }: { emotion: Emotion; onPress: () =
       >
         <View style={styles.gridCardContent}>
           <View style={styles.iconCircle}>
-            <Text style={styles.cardIcon}>{emotionIcons[emotion._id] || '✨'}</Text>
+            <IconComponent name={iconConfig.name as any} size={36} color={iconConfig.color} />
           </View>
           <Text style={styles.cardLabel}>{emotion.name_english}</Text>
           <Text style={styles.cardSanskrit}>{emotion.name_sanskrit}</Text>
