@@ -447,179 +447,77 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <ImageBackground
-        source={{ uri: 'https://images.unsplash.com/photo-1660933195480-16e7eab330bb?w=1200' }}
-        style={styles.heroBackground}
-        resizeMode="cover"
+      <LinearGradient
+        colors={['#F5F5F0', '#FAF7F2', '#FEFDFB']}
+        style={styles.gradient}
       >
-        {/* Slow Flowing Blur Animations - Calm & Meditative */}
-        <View style={styles.blurOrbsContainer}>
-          {/* Large golden orb - top left, slow and graceful */}
-          <FloatingBlurOrb
-            size={280}
-            delay={0}
-            duration={28000}
-            xRange={40}
-            yRange={70}
-            color="rgba(212, 175, 55, 0.45)"
-            initialX={-100}
-            initialY={80}
-            rotate={true}
-          />
-          
-          {/* Warm brown orb - top right, gentle flow */}
-          <FloatingBlurOrb
-            size={200}
-            delay={3000}
-            duration={32000}
-            xRange={50}
-            yRange={60}
-            color="rgba(139, 115, 85, 0.40)"
-            initialX={width - 80}
-            initialY={150}
-            rotate={false}
-          />
-          
-          {/* Soft beige orb - center, very slow breathing */}
-          <FloatingBlurOrb
-            size={240}
-            delay={6000}
-            duration={35000}
-            xRange={35}
-            yRange={80}
-            color="rgba(244, 228, 193, 0.50)"
-            initialX={width / 2 - 120}
-            initialY={height * 0.4}
-            rotate={true}
-          />
-          
-          {/* Small golden orb - lower left, delicate movement */}
-          <FloatingBlurOrb
-            size={170}
-            delay={9000}
-            duration={30000}
-            xRange={45}
-            yRange={55}
-            color="rgba(212, 175, 55, 0.42)"
-            initialX={width * 0.15}
-            initialY={height - 350}
-            rotate={false}
-          />
-          
-          {/* Medium brown orb - lower right, calm drift */}
-          <FloatingBlurOrb
-            size={210}
-            delay={12000}
-            duration={26000}
-            xRange={40}
-            yRange={65}
-            color="rgba(139, 115, 85, 0.38)"
-            initialX={width - 130}
-            initialY={height - 420}
-            rotate={true}
-          />
-          
-          {/* Soft saffron orb - mid left, spiritual glow */}
-          <FloatingBlurOrb
-            size={190}
-            delay={4000}
-            duration={29000}
-            xRange={38}
-            yRange={58}
-            color="rgba(255, 140, 0, 0.35)"
-            initialX={-60}
-            initialY={height * 0.5}
-            rotate={false}
-          />
-          
-          {/* Light cream orb - mid right, ethereal presence */}
-          <FloatingBlurOrb
-            size={220}
-            delay={8000}
-            duration={33000}
-            xRange={42}
-            yRange={72}
-            color="rgba(250, 247, 242, 0.48)"
-            initialX={width - 110}
-            initialY={height * 0.6}
-            rotate={true}
-          />
-        </View>
-
-        <LinearGradient
-          colors={['rgba(139, 115, 85, 0.7)', 'rgba(250, 247, 242, 0.95)', 'rgba(250, 247, 242, 1)']}
-          locations={[0, 0.4, 0.7]}
-          style={styles.gradient}
-        >
-          <SafeAreaView style={styles.safeArea}>
-            <ScrollView 
-              contentContainerStyle={styles.scrollContent}
-              showsVerticalScrollIndicator={false}
-            >
-              {/* Hero Section */}
-              <View style={styles.heroSection}>
-                <View style={styles.heroContent}>
-                  <Text style={styles.appName}>SHLOKA</Text>
-                  <Text style={styles.appNameSanskrit}>श्लोका</Text>
-                  <Text style={styles.tagline}>Wisdom from the Bhagavad Gita</Text>
-                </View>
+        <SafeAreaView style={styles.safeArea}>
+          <ScrollView 
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+          >
+            {/* Hero Section */}
+            <View style={styles.heroSection}>
+              <View style={styles.heroContent}>
+                <Text style={styles.appName}>SHLOKA</Text>
+                <Text style={styles.appNameSanskrit}>श्लोका</Text>
+                <Text style={styles.tagline}>Wisdom from the Bhagavad Gita</Text>
               </View>
+            </View>
 
-              {/* Main Question with Lotus Decoration */}
-              <View style={styles.questionSection}>
-                <View style={styles.questionCard}>
-                  <View style={styles.decorativeLine} />
-                  <Text style={styles.question}>What is troubling you today?</Text>
-                  <Text style={styles.subQuestion}>आज आपको क्या परेशान कर रहा है?</Text>
-                  <View style={styles.decorativeLine} />
-                </View>
-                <Text style={styles.instructionText}>
-                  Select an emotion to receive guidance from Lord Krishna
+            {/* Main Question */}
+            <View style={styles.questionSection}>
+              <View style={styles.questionCard}>
+                <View style={styles.decorativeLine} />
+                <Text style={styles.question}>What is troubling you today?</Text>
+                <Text style={styles.subQuestion}>आज आपको क्या परेशान कर रहा है?</Text>
+                <View style={styles.decorativeLine} />
+              </View>
+              <Text style={styles.instructionText}>
+                Select an emotion to receive guidance from Lord Krishna
+              </Text>
+            </View>
+
+            {/* 2-Column Grid of Emotions */}
+            <View style={styles.gridContainer}>
+              {emotions.map((emotion) => (
+                <GridEmotionCard
+                  key={emotion._id}
+                  emotion={emotion}
+                  onPress={() => handleEmotionPress(emotion._id)}
+                />
+              ))}
+            </View>
+
+            {/* Footer with Divine Quote */}
+            <View style={styles.footer}>
+              <View style={styles.quoteContainer}>
+                <Text style={styles.quoteText}>
+                  "योगस्थः कुरु कर्माणि"
+                </Text>
+                <Text style={styles.quoteTranslation}>
+                  "Perform your duty with a steady mind" - Bhagavad Gita 2.48
                 </Text>
               </View>
-
-              {/* Emotions Grid with Images */}
-              <View style={styles.emotionsContainer}>
-                {emotions.map((emotion, index) => (
-                  <AnimatedEmotionCard
-                    key={emotion._id}
-                    emotion={emotion}
-                    index={index}
-                    onPress={() => handleEmotionPress(emotion._id)}
-                  />
-                ))}
+              
+              <View style={styles.buttonRow}>
+                <AnimatedButton
+                  onPress={() => router.push('/chapters')}
+                  icon="📖"
+                  text="Chapter wise"
+                  style={styles.chaptersButton}
+                />
+                <AnimatedButton
+                  onPress={() => router.push('/bookmarks')}
+                  icon="⭐"
+                  text="Saved Guidance"
+                  style={styles.bookmarksButton}
+                />
               </View>
-
-              {/* Footer with Divine Quote */}
-              <View style={styles.footer}>
-                <View style={styles.quoteContainer}>
-                  <Text style={styles.quoteText}>
-                    "योगस्थः कुरु कर्माणि"
-                  </Text>
-                  <Text style={styles.quoteTranslation}>
-                    "Perform your duty with a steady mind" - Bhagavad Gita 2.48
-                  </Text>
-                </View>
-                
-                <View style={styles.buttonRow}>
-                  <AnimatedButton
-                    onPress={() => router.push('/chapters')}
-                    icon="📖"
-                    text="Chapter wise"
-                    style={styles.chaptersButton}
-                  />
-                  <AnimatedButton
-                    onPress={() => router.push('/bookmarks')}
-                    icon="⭐"
-                    text="Saved Guidance"
-                    style={styles.bookmarksButton}
-                  />
-                </View>
-              </View>
-            </ScrollView>
-          </SafeAreaView>
-        </LinearGradient>
-      </ImageBackground>
+            </View>
+          </ScrollView>
+        </SafeAreaView>
+      </LinearGradient>
     </View>
   );
 }
