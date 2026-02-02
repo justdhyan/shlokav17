@@ -308,13 +308,15 @@ export default function HomeScreen() {
               <View style={styles.buttonRow}>
                 <AnimatedButton
                   onPress={() => router.push('/chapters')}
-                  icon="📖"
+                  iconName="book"
+                  iconLibrary="Ionicons"
                   text="Chapter wise"
                   style={styles.chaptersButton}
                 />
                 <AnimatedButton
                   onPress={() => router.push('/bookmarks')}
-                  icon="⭐"
+                  iconName="star"
+                  iconLibrary="Ionicons"
                   text="Saved Guidance"
                   style={styles.bookmarksButton}
                 />
